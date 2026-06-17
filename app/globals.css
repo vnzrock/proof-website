@@ -1,0 +1,412 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: #222222;
+  --color-ink-soft: #373737;
+  --color-line: #ebebeb;
+  --color-bone: #f6f6f6;
+  --color-accent: #000060;
+
+  --site-max: 1800px;
+  --site-x: min(5vw, calc(2.5vw + 24px));
+
+  --size-4: 4px;
+  --size-8: 8px;
+  --size-12: 12px;
+  --size-16: 16px;
+  --size-24: 24px;
+  --size-32: 32px;
+  --size-40: 40px;
+  --size-48: 48px;
+  --size-56: 56px;
+  --size-64: 64px;
+  --size-80: 80px;
+  --size-100: 100px;
+  --size-124: 124px;
+  --size-164: 164px;
+  --size-200: 200px;
+  --size-224: 224px;
+  --size-360: 360px;
+
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-base-latin), var(--font-tc), system-ui, -apple-system,
+    "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+/* fluid type — semi-extended display */
+.fluid-display-xl {
+  font-family: var(--font-display-latin), var(--font-tc), system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  font-size: clamp(48px, 9.5vw, 168px);
+}
+
+.fluid-display-lg {
+  font-family: var(--font-display-latin), var(--font-tc), system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-size: clamp(40px, 6.5vw, 112px);
+}
+
+.fluid-display-md {
+  font-family: var(--font-display-latin), var(--font-tc), system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+  font-size: clamp(32px, 4.6vw, 80px);
+}
+
+.fluid-display-sm {
+  font-family: var(--font-display-latin), var(--font-tc), system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  font-size: clamp(24px, 2.6vw, 44px);
+}
+
+.eyebrow {
+  font-family: var(--font-base-latin), var(--font-tc), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrow-zh {
+  font-family: var(--font-tc), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.32em;
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  transition: background-color 0.4s var(--ease-glide), color 0.4s var(--ease-glide);
+}
+
+.btn-pill:hover {
+  background: var(--color-ink);
+  color: #fff;
+  border-color: var(--color-ink);
+}
+
+.btn-pill.on-dark:hover {
+  background: #fff;
+  color: var(--color-ink);
+  border-color: #fff;
+}
+
+.container-x {
+  padding-left: var(--site-x);
+  padding-right: var(--site-x);
+  margin-left: auto;
+  margin-right: auto;
+  max-width: var(--site-max);
+  width: 100%;
+}
+
+/* underline animation for nav links */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.5s var(--ease-glide);
+}
+
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* image zoom on card hover */
+.card-img {
+  overflow: hidden;
+}
+
+.card-img > img,
+.card-img > div {
+  transition: transform 1.2s var(--ease-glide);
+}
+
+.group:hover .card-img > img,
+.group:hover .card-img > div {
+  transform: scale(1.04);
+}
+
+/* arrow icon */
+.arrow-shift {
+  transition: transform 0.4s var(--ease-glide);
+}
+
+.group:hover .arrow-shift {
+  transform: translateX(4px);
+}
+
+/* dark section context */
+.context-dark {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.context-bone {
+  background: var(--color-bone);
+}
+
+/* fade-up entrance */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp 0.9s var(--ease-glide) forwards;
+}
+
+.fade-up.delay-1 {
+  animation-delay: 0.08s;
+}
+.fade-up.delay-2 {
+  animation-delay: 0.16s;
+}
+.fade-up.delay-3 {
+  animation-delay: 0.24s;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* marquee for footer wordmark */
+.marquee {
+  display: flex;
+  gap: 4rem;
+  animation: marquee 40s linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* mobile menu */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: var(--color-ink);
+  color: #fff;
+  z-index: 60;
+  transform: translateX(100%);
+  transition: transform 0.6s var(--ease-glide);
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu[data-open="true"] {
+  transform: translateX(0);
+}
+
+/* hide scrollbar in horizontal scrollers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* ---------- hero 3D orbit ring (vertical cylinder, tilted via perspective) ---------- */
+
+.hero-scene {
+  --ring-radius: clamp(220px, 32vw, 460px);
+  perspective: 1600px;
+  perspective-origin: 50% 18%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hero-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  animation: ring-spin 50s linear infinite;
+  will-change: transform;
+}
+
+@keyframes ring-spin {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.hero-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 92px;
+  height: 124px;
+  margin-left: -46px;
+  margin-top: -62px;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--a, 0deg)) translateZ(var(--ring-radius));
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.04),
+    0 10px 22px -8px rgba(34, 34, 34, 0.22),
+    0 26px 56px -18px rgba(34, 34, 34, 0.18);
+  overflow: hidden;
+  opacity: 0;
+  animation: card-in 0.9s var(--ease-glide) forwards;
+  animation-delay: var(--d, 0s);
+  backface-visibility: visible;
+}
+
+.hero-card > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--color-line);
+  display: block;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: rotateY(var(--a, 0deg)) translateZ(calc(var(--ring-radius) * 0.65));
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(var(--a, 0deg)) translateZ(var(--ring-radius));
+  }
+}
+
+/* a soft floor shadow under the ring for grounding */
+.hero-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: clamp(420px, 50vw, 780px);
+  height: 60px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* radial vignette so the headline stays legible over the ring */
+.hero-vignette {
+  background:
+    radial-gradient(
+      ellipse 36% 28% at 50% 48%,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(255, 255, 255, 0.72) 55%,
+      rgba(255, 255, 255, 0) 85%
+    );
+  z-index: 5;
+}
+
+@media (max-width: 1024px) {
+  .hero-card {
+    width: 72px;
+    height: 96px;
+    margin-left: -36px;
+    margin-top: -48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-scene {
+    --ring-radius: clamp(140px, 40vw, 220px);
+    perspective: 1100px;
+    perspective-origin: 50% 16%;
+  }
+  .hero-card {
+    width: 54px;
+    height: 72px;
+    margin-left: -27px;
+    margin-top: -36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ring {
+    animation: none;
+  }
+  .hero-card {
+    animation: none;
+    opacity: 1;
+  }
+}
